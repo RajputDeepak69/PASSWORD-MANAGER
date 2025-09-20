@@ -1,0 +1,17 @@
+services:
+  backend:
+    build: ./backend
+    container_name: pass-manager-backend
+    ports:
+      - "8000:8000"
+    volumes:
+    - ./backend:/app
+
+
+  frontend:
+    build: ./frontend
+    container_name: pass-manager-frontend
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
